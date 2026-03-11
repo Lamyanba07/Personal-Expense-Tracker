@@ -5,7 +5,7 @@ const categories = ["Food", "Travel", "Marketing", "Utilities", "Other"]
 function ExpenseForm({ onAddExpense }) {
   const [name, setName] = useState("")
   const [amount, setAmount] = useState("")
-  const [category, setCategory] = useState("Food")
+  const [category, setCategory] = useState("")
   const [error, setError] = useState("")
 
   function handleSubmit(e) {
@@ -17,6 +17,10 @@ function ExpenseForm({ onAddExpense }) {
     }
     if (!amount || isNaN(amount) || Number(amount) <= 0) {
       setError("Please enter a valid amount.")
+      return
+    }
+    if (!category) {
+      setError("Please select a category.")
       return
     }
 
@@ -32,7 +36,7 @@ function ExpenseForm({ onAddExpense }) {
     onAddExpense(newExpense)
     setName("")
     setAmount("")
-    setCategory("Food")
+    setCategory("")
   }
 
   return (
@@ -82,6 +86,7 @@ function ExpenseForm({ onAddExpense }) {
             onChange={(e) => setCategory(e.target.value)}
             className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:bg-white transition"
           >
+            <option value="" disabled>Select category</option>
             {categories.map((cat) => (
               <option key={cat} value={cat}>{cat}</option>
             ))}
